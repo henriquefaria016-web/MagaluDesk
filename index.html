@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MagaluDesk | Consulta rápida</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="filiais.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">M</div><div><strong>MagaluDesk</strong><small>Central de consultas</small></div></div>
+    <div class="nav-label">FERRAMENTAS</div>
+    <button class="nav-item active" data-page="filiais"><span>▦</span> Consulta de filiais</button>
+    <button class="nav-item" data-page="simples"><span>◎</span> Simples Nacional</button>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span>Base local carregada</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">ESCRITURAÇÃO FISCAL</div><h1 id="pageTitle">Consulta de filiais</h1></div><button id="themeToggle" class="theme-btn" title="Alternar tema">☾</button></header>
+    <section id="page-filiais" class="page active">
+      <div class="intro"><div><h2>Encontre a filial correta</h2><p>Pesquise pelo CNPJ completo, pelos últimos números ou pela abreviação.</p></div><div class="counter"><strong id="baseCount">—</strong><span>registros na base</span></div></div>
+      <div class="panel search-panel">
+        <label for="filialSearch">CNPJ ou final do CNPJ</label>
+        <div class="search-row"><div class="input-wrap"><span>⌕</span><input id="filialSearch" placeholder="Ex.: 47.960.950/0001-21 ou 0121" autocomplete="off"></div><button id="searchFilial" class="primary">Pesquisar filial</button></div>
+        <div class="hint">Você também pode informar o número da filial ou a abreviação cadastrada na planilha.</div>
+      </div>
+      <div id="filialResults" class="results-area"><div class="empty-state"><div class="empty-icon">⌕</div><strong>Pronto para pesquisar</strong><span>Digite um CNPJ ou parte dele para localizar a filial.</span></div></div>
+      <section class="history-section"><div class="section-heading"><div><h3>Pesquisas recentes</h3><p>As 3 últimas consultas ficam salvas neste navegador.</p></div><button id="clearFilialHistory" class="text-button">Limpar histórico</button></div><div id="filialHistory" class="history-list"></div></section>
+    </section>
+    <section id="page-simples" class="page">
+      <div class="intro"><div><h2>Verifique o regime tributário</h2><p>Informe o CNPJ para consultar automaticamente a opção pelo Simples Nacional.</p></div><div class="official-pill">Consulta gratuita</div></div>
+      <div class="panel search-panel">
+        <label for="simplesSearch">CNPJ do fornecedor</label>
+        <div class="search-row"><div class="input-wrap"><span>⌕</span><input id="simplesSearch" placeholder="00.000.000/0000-00" inputmode="numeric" autocomplete="off" maxlength="18"></div><button id="checkSimples" class="primary">Consultar CNPJ</button></div>
+        <div class="hint">A consulta usa uma API pública gratuita com dados cadastrais da Receita Federal. Não exige chave ou cadastro.</div>
+      </div>
+      <div id="simplesResult" class="simples-result hidden" aria-live="polite"></div>
+      <div class="notice"><div class="notice-icon">i</div><div><strong>Importante para a escrituração</strong><p>O resultado é informativo e pode apresentar atraso em relação à consulta oficial. Se houver dúvida, indisponibilidade ou divergência, confirme no portal do Simples Nacional antes de concluir o lançamento.</p></div></div>
+      <section class="history-section"><div class="section-heading"><div><h3>Consultas recentes</h3><p>Últimos 3 CNPJs consultados neste navegador.</p></div><button id="clearSimplesHistory" class="text-button">Limpar histórico</button></div><div id="simplesHistory" class="history-list"></div></section>
+      <p class="source-note">Conferência oficial: <a href="https://consopt.www8.receita.fazenda.gov.br/consultaoptantes" target="_blank" rel="noopener">Portal do Simples Nacional ↗</a> · Dados via <a href="https://brasilapi.com.br/docs#tag/CNPJ" target="_blank" rel="noopener">BrasilAPI ↗</a></p>
+    </section>
+    <footer>MagaluDesk <span>•</span> Ferramenta interna de apoio à escrituração</footer>
+  </main>
+</div>
+</body></html>
